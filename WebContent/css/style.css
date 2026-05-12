@@ -1,0 +1,113 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+.cell {
+    width: 60px;
+    height: 60px;
+    border: 1px solid black;
+    display: inline-block;
+    font-size: 40px;
+    line-height: 60px;
+    cursor: pointer;
+    margin: 2px;
+}
+#game-board {
+    width: 200px;
+    margin: 0 auto;
+}
+/* Player info styles */
+.player-info {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    font-size: 1.2em;
+}
+
+.player {
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+.player.active {
+    background-color: #e3f2fd;
+    font-weight: bold;
+}
+
+/* Result popup styles */
+.result-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+.result-message {
+    font-size: 1.5em;
+    margin: 20px 0;
+    color: #2c3e50;
+}
+
+.popup-buttons button {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.popup-buttons button:first-child {
+    background: #3498db;
+    color: white;
+}
+
+.popup-buttons button:last-child {
+    background: #2ecc71;
+    color: white;
+}
+
+/* Winner highlight */
+.winner-cell {
+    animation: pulse 1s infinite;
+}
+.game-status {
+    margin: 15px 0;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Animation for board updates */
+@keyframes highlight {
+    from { background-color: rgba(255, 255, 0, 0.3); }
+    to { background-color: transparent; }
+}
+
+.updated-cell {
+    animation: highlight 1.5s;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
